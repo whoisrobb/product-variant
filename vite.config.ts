@@ -6,11 +6,12 @@ import viteTsConfigPaths from 'vite-tsconfig-paths'
 import tailwindcss from '@tailwindcss/vite'
 import { nitro } from 'nitro/vite'
 
-const config = defineConfig({
-  plugins: [
-    devtools(),
+const config = defineConfig({plugins: [
+    devtools({
+      // @ts-expect-error - port exists at runtime but may be missing in older types
+      port: 42070 
+    }),
     nitro(),
-    // this is the plugin that enables path aliases
     viteTsConfigPaths({
       projects: ['./tsconfig.json'],
     }),
@@ -18,6 +19,9 @@ const config = defineConfig({
     tanstackStart(),
     viteReact(),
   ],
+  server: {
+    port: 3001, // Ensure the main Vite server is also on a unique port
+  }
 })
 
 export default config
